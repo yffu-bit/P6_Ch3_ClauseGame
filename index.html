@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>六年級中文電子學習：假設複句與遞進複句闖關遊戲</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --secondary: #0d9488;
+      --accent: #f59e0b;
+      --bg: #f0f9ff;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --border: #cbd5e1;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e40af, #0284c7);
+      color: #fff;
+      padding: 18px 20px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .header-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      background: rgba(255,255,255,0.2);
+      border: 1px solid rgba(255,255,255,0.4);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background: #fff;
+      color: #1e40af;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 24px auto;
+      padding: 0 16px 40px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      border: 1px solid #e2e8f0;
+      margin-bottom: 20px;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Grammar Guide Badges */
+    .guide-box {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .guide-item {
+      padding: 14px 16px;
+      border-radius: 12px;
+      border-left: 5px solid;
+    }
+
+    .guide-hypo {
+      background: #eff6ff;
+      border-color: #2563eb;
+    }
+
+    .guide-prog {
+      background: #f0fdfa;
+      border-color: #0d9488;
+    }
+
+    .guide-item h3 {
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+    }
+
+    .guide-item p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: #334155;
+    }
+
+    /* Form Controls */
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 6px;
+      font-size: 1rem;
+    }
+
+    select, input[type="number"] {
+      width: 100%;
+      padding: 12px 14px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      font-size: 1.05rem;
+      background: #fff;
+    }
+
+    select:focus, input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px 22px;
+      border: none;
+      border-radius: 10px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s, background 0.2s;
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-secondary { background: #e2e8f0; color: #1e293b; }
+    .btn-secondary:hover { background: #cbd5e1; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-full { width: 100%; }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    /* Progress & Stage Header */
+    .stage-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #f1f5f9;
+    }
+
+    .stage-badge {
+      background: #dbeafe;
+      color: #1e40af;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .student-pill {
+      background: #f1f5f9;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .progress-bar-wrap {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #2563eb, #0d9488);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .question-box {
+      font-size: 1.25rem;
+      font-weight: 700;
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      line-height: 1.8;
+    }
+
+    .blank-slot {
+      display: inline-block;
+      min-width: 72px;
+      border-bottom: 3px solid var(--primary);
+      color: var(--primary);
+      text-align: center;
+      padding: 0 6px;
+      margin: 0 4px;
+    }
+
+    /* Options Grid */
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .option-btn {
+      text-align: left;
+      padding: 16px 18px;
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+      color: var(--text);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #eff6ff;
+    }
+
+    .option-btn:focus-visible {
+      outline: 3px solid #93c5fd;
+      outline-offset: 2px;
+    }
+
+    .option-btn.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: #14532d;
+    }
+
+    .option-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+      color: #7f1d1d;
+    }
+
+    /* Stage 3: Word Reordering */
+    .answer-tray {
+      min-height: 68px;
+      padding: 12px;
+      background: #eff6ff;
+      border: 2px dashed #60a5fa;
+      border-radius: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .word-pool {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .word-chip {
+      padding: 10px 16px;
+      background: #fff;
+      border: 2px solid #94a3b8;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+      transition: all 0.15s;
+    }
+
+    .word-chip:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .word-chip:focus-visible {
+      outline: 3px solid #93c5fd;
+      outline-offset: 2px;
+    }
+
+    .word-chip.in-tray {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary-dark);
+    }
+
+    .word-chip.used {
+      opacity: 0.35;
+      pointer-events: none;
+    }
+
+    /* Feedback Banner */
+    .feedback-box {
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 12px;
+      font-weight: 600;
+    }
+
+    .feedback-box.ok {
+      background: var(--success-bg);
+      border: 1px solid #86efac;
+      color: #14532d;
+    }
+
+    .feedback-box.err {
+      background: var(--danger-bg);
+      border: 1px solid #fca5a5;
+      color: #7f1d1d;
+    }
+
+    /* Score Summary */
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin: 20px 0;
+    }
+
+    .score-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .score-card .label {
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .score-card .val {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-top: 4px;
+    }
+
+    .sync-status {
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .sync-sending { background: #fef3c7; color: #92400e; }
+    .sync-ok { background: #dcfce7; color: #166534; }
+    .sync-warn { background: #f1f5f9; color: #475569; }
+
+    /* Teacher Table */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 0.95rem;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: center;
+    }
+
+    th {
+      background: #f1f5f9;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <h1>📚 六年級中文複句闖關遊戲</h1>
+    <div class="nav-tabs">
+      <button class="tab-btn active" id="tab-student" onclick="switchTab('student')">🎮 學生闖關區</button>
+      <button class="tab-btn" id="tab-teacher" onclick="switchTab('teacher')">👩‍🏫 本機成績紀錄</button>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- ==================== 學生遊戲區 ==================== -->
+  <div id="student-view">
+
+    <!-- 1. 登入畫面 -->
+    <div class="card" id="screen-login">
+      <h2 style="margin-top:0;">👋 歡迎來到複句挑戰賽！</h2>
+      <p style="color:#475569;">先溫習一下兩種複句的用法，然後輸入你的班別和班號開始挑戰吧！</p>
+
+      <div class="guide-box">
+        <div class="guide-item guide-hypo">
+          <h3>🔵 假設複句：即使……也……</h3>
+          <p><strong>意思：</strong>假設出現某種情況，結果也不會改變。<br>
+          <strong>例子：</strong><u>即使</u>今天下大雨，我們<u>也</u>堅持到戶外參觀。</p>
+        </div>
+        <div class="guide-item guide-prog">
+          <h3>🟢 遞進複句：不僅……還……</h3>
+          <p><strong>意思：</strong>後面的意思比前面更進一層。<br>
+          <strong>例子：</strong>老師<u>不僅</u>教我們知識，<u>還</u>教我們做人的道理。</p>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="input-class">1. 請選擇你的班別：</label>
+        <select id="input-class">
+          <option value="6A">6A 班</option>
+          <option value="6B">6B 班</option>
+          <option value="6C">6C 班</option>
+          <option value="6D">6D 班</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="input-number">2. 請輸入你的班號（1 - 40）：</label>
+        <input type="number" id="input-number" min="1" max="40" placeholder="例如：5" />
+      </div>
+
+      <button class="btn btn-primary btn-full" onclick="startGame()">🚀 開始第一關挑戰</button>
+    </div>
+
+    <!-- 2. 遊戲作答畫面 -->
+    <div class="card hidden" id="screen-quiz">
+      <div class="stage-header">
+        <span class="stage-badge" id="stage-title">第一關：選出正確的關聯詞</span>
+        <span class="student-pill" id="student-badge">6A 班 1 號</span>
+      </div>
+
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="progress-fill"></div>
+      </div>
+
+      <div style="font-size:0.95rem; color:var(--muted); margin-bottom:8px;" id="question-counter">第 1 / 4 題</div>
+      <div class="question-box" id="question-text"></div>
+
+      <!-- 選擇題區域 (第 1, 2, 4 關) -->
+      <div class="options-grid" id="options-area"></div>
+
+      <!-- 重組句子區域 (第 3 關) -->
+      <div id="reorder-area" class="hidden">
+        <div style="font-size:0.9rem; color:#475569; margin-bottom:6px;">👇 點擊下方詞語卡，按順序組成完整句子（點擊已選詞語可取消）：</div>
+        <div class="answer-tray" id="answer-tray"></div>
+        <div class="word-pool" id="word-pool"></div>
+        <div style="display:flex; gap:10px;">
+          <button class="btn btn-secondary" onclick="resetReorder()">🔄 重新排列</button>
+          <button class="btn btn-primary" id="btn-submit-reorder" onclick="submitReorder()">✅ 提交答案</button>
+        </div>
+      </div>
+
+      <!-- 回饋與下一題 -->
+      <div id="feedback-area" class="hidden">
+        <div class="feedback-box" id="feedback-msg"></div>
+        <button class="btn btn-primary btn-full" style="margin-top:14px;" id="btn-next" onclick="nextQuestion()">下一題 ➡️</button>
+      </div>
+    </div>
+
+    <!-- 3. 結算成績畫面 -->
+    <div class="card hidden" id="screen-result">
+      <h2 style="margin-top:0; text-align:center;">🎉 恭喜完成所有關卡！</h2>
+      <p style="text-align:center; font-size:1.1rem; font-weight:700;" id="result-student-info"></p>
+
+      <div id="sync-status-box" class="sync-status sync-sending">⏳ 正在把成績傳送至老師的 Google Sheet...</div>
+
+      <div class="score-grid">
+        <div class="score-card">
+          <div class="label">第一關：關聯詞</div>
+          <div class="val" id="res-p1">0 / 100</div>
+        </div>
+        <div class="score-card">
+          <div class="label">第二關：句意接龍</div>
+          <div class="val" id="res-p2">0 / 100</div>
+        </div>
+        <div class="score-card">
+          <div class="label">第三關：重組句子</div>
+          <div class="val" id="res-p3">0 / 100</div>
+        </div>
+        <div class="score-card">
+          <div class="label">第四關：句型分類</div>
+          <div class="val" id="res-p4">0 / 100</div>
+        </div>
+      </div>
+
+      <div style="text-align:center; background:#eff6ff; padding:16px; border-radius:12px; margin-bottom:20px;">
+        <span style="font-size:1.1rem; font-weight:700;">總分：</span>
+        <span style="font-size:2rem; font-weight:900; color:var(--primary);" id="res-total">0</span>
+        <span style="font-size:1.1rem; font-weight:700;"> / 400 分</span>
+      </div>
+
+      <button class="btn btn-primary btn-full" onclick="restartGame()">🔁 下一位同學作答</button>
+    </div>
+
+  </div>
+
+  <!-- ==================== 教師本機備份檢視區 ==================== -->
+  <div id="teacher-view" class="hidden">
+    <div class="card">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+        <h2 style="margin:0;">📊 本裝置作答紀錄（備份）</h2>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-success" onclick="exportCSV()">📥 匯出 CSV</button>
+          <button class="btn btn-danger" onclick="clearLocalRecords()">🗑️ 清除本機紀錄</button>
+        </div>
+      </div>
+      <p style="color:#64748b; font-size:0.9rem;">註：設定 Google Sheet 網址後，所有學生的成績會自動同步到老師的雲端試算表；此處僅顯示目前這部裝置的歷史紀錄。</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>完成時間</th>
+              <th>班別</th>
+              <th>班號</th>
+              <th>第一關</th>
+              <th>第二關</th>
+              <th>第三關</th>
+              <th>第四關</th>
+              <th>總分</th>
+            </tr>
+          </thead>
+          <tbody id="records-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // =========================================================================
+  // 【教師設定區】請將你的 Google Apps Script 網頁應用程式網址貼在下方雙引號內
+  // 例如：const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycb.../exec";
+  // =========================================================================
+  const GOOGLE_SHEET_URL = "貼上你的_APPS_SCRIPT_網址";
+
+  // 題庫設定（涵蓋課本原句與延伸練習）
+  const stages = [
+    {
+      title: "第一關：選出正確的關聯詞（每題 25 分）",
+      type: "choice",
+      questions: [
+        {
+          prompt: "子明已決意退出球隊，<span class='blank-slot'>？</span>隊長極力挽留，<span class='blank-slot'>？</span>無法改變他的想法。",
+          options: ["即使……也……", "不僅……還……"],
+          answer: 0,
+          explain: "隊長挽留是假設讓步的情況，結果仍無法改變，所以用假設複句「即使……也……」。"
+        },
+        {
+          prompt: "老師<span class='blank-slot'>？</span>教我們知識，<span class='blank-slot'>？</span>教我們做人的道理。",
+          options: ["即使……也……", "不僅……還……"],
+          answer: 1,
+          explain: "「教做人的道理」比「教知識」更進一層，所以用遞進複句「不僅……還……」。"
+        },
+        {
+          prompt: "<span class='blank-slot'>？</span>今天下大雨，我們<span class='blank-slot'>？</span>堅持到戶外參觀。",
+          options: ["即使……也……", "不僅……還……"],
+          answer: 0,
+          explain: "假設下大雨，我們依然堅持參觀，屬於假設複句「即使……也……」。"
+        },
+        {
+          prompt: "這個小漁村<span class='blank-slot'>？</span>風光秀麗，<span class='blank-slot'>？</span>充滿濃厚的人情味。",
+          options: ["即使……也……", "不僅……還……"],
+          answer: 1,
+          explain: "除了風光秀麗，更進一步有濃厚人情味，屬於遞進複句「不僅……還……」。"
+        }
+      ]
+    },
+    {
+      title: "第二關：選出正確的句子下半部（每題 25 分）",
+      type: "choice",
+      questions: [
+        {
+          prompt: "句子前半部：<strong>「即使老師不在課室，」</strong><br>請選出正確的下半部：",
+          options: [
+            "同學們也要守規矩。",
+            "同學們還教我們做人的道理。",
+            "同學們還充滿濃厚的人情味。"
+          ],
+          answer: 0,
+          explain: "前半部有「即使」，下半部必須搭配「也」，語意連貫為「同學們也要守規矩。」"
+        },
+        {
+          prompt: "句子前半部：<strong>「檸檬不僅能用來做各式各樣的食品，」</strong><br>請選出正確的下半部：",
+          options: [
+            "也無法改變他的想法。",
+            "還有清潔物品的功效。",
+            "也要堅持到戶外參觀。"
+          ],
+          answer: 1,
+          explain: "前半部有「不僅」，下半部要搭配「還」表示進一層功能：「還有清潔物品的功效。」"
+        },
+        {
+          prompt: "句子前半部：<strong>「陳老師不僅跟我們玩遊戲，」</strong><br>請選出正確的下半部：",
+          options: [
+            "同學們也要守規矩。",
+            "也無法改變他的想法。",
+            "還和我們一起唱歌。"
+          ],
+          answer: 2,
+          explain: "「不僅……還……」連接兩項活動：玩遊戲 + 一起唱歌。"
+        },
+        {
+          prompt: "句子前半部：<strong>「即使今天下大雨，」</strong><br>請選出正確的下半部：",
+          options: [
+            "我們也堅持到戶外參觀。",
+            "還有清潔物品的功效。",
+            "還和我們一起唱歌。"
+          ],
+          answer: 0,
+          explain: "「即使」配合「也」，正確下半部為「我們也堅持到戶外參觀。」"
+        }
+      ]
+    },
+    {
+      title: "第三關：重組句子（每題 25 分）",
+      type: "reorder",
+      questions: [
+        {
+          prompt: "請把下列詞語排成通順的<strong>假設複句</strong>：",
+          words: ["同學們", "即使", "守規矩。", "老師不在課室，", "也要"],
+          correctSentence: "即使老師不在課室，同學們也要守規矩。",
+          explain: "正確句子：即使老師不在課室，同學們也要守規矩。"
+        },
+        {
+          prompt: "請把下列詞語排成通順的<strong>遞進複句</strong>：",
+          words: ["還", "陳老師", "跟我們玩遊戲，", "和我們一起唱歌。", "不僅"],
+          correctSentence: "陳老師不僅跟我們玩遊戲，還和我們一起唱歌。",
+          explain: "正確句子：陳老師不僅跟我們玩遊戲，還和我們一起唱歌。"
+        },
+        {
+          prompt: "請把下列詞語排成通順的<strong>遞進複句</strong>：",
+          words: ["風光秀麗，", "充滿濃厚的人情味。", "這個小漁村", "還", "不僅"],
+          correctSentence: "這個小漁村不僅風光秀麗，還充滿濃厚的人情味。",
+          explain: "正確句子：這個小漁村不僅風光秀麗，還充滿濃厚的人情味。"
+        },
+        {
+          prompt: "請把下列詞語排成通順的<strong>假設複句</strong>：",
+          words: ["我們", "今天下大雨，", "到戶外參觀。", "即使", "也堅持"],
+          correctSentence: "即使今天下大雨，我們也堅持到戶外參觀。",
+          explain: "正確句子：即使今天下大雨，我們也堅持到戶外參觀。"
+        }
+      ]
+    },
+    {
+      title: "第四關：判斷複句類型（每題 25 分）",
+      type: "choice",
+      questions: [
+        {
+          prompt: "請判斷以下句子屬於哪一種複句：<br><strong>「子明已決意退出球隊，即使隊長極力挽留，也無法改變他的想法。」</strong>",
+          options: ["假設複句", "遞進複句"],
+          answer: 0,
+          explain: "句中使用了關聯詞「即使……也……」，屬於假設複句。"
+        },
+        {
+          prompt: "請判斷以下句子屬於哪一種複句：<br><strong>「老師不僅教我們知識，還教我們做人的道理。」</strong>",
+          options: ["假設複句", "遞進複句"],
+          answer: 1,
+          explain: "句中使用了關聯詞「不僅……還……」，屬於遞進複句。"
+        },
+        {
+          prompt: "請判斷以下句子屬於哪一種複句：<br><strong>「檸檬不僅能用來做各式各樣的食品，還有清潔物品的功效。」</strong>",
+          options: ["假設複句", "遞進複句"],
+          answer: 1,
+          explain: "句中使用了關聯詞「不僅……還……」，表示功能更進一層，屬於遞進複句。"
+        },
+        {
+          prompt: "請判斷以下句子屬於哪一種複句：<br><strong>「即使老師不在課室，同學們也要守規矩。」</strong>",
+          options: ["假設複句", "遞進複句"],
+          answer: 0,
+          explain: "句中使用了關聯詞「即使……也……」，屬於假設複句。"
+        }
+      ]
+    }
+  ];
+
+  // 遊戲狀態變數
+  let studentClass = "6A";
+  let studentNumber = "";
+  let currentStageIdx = 0;
+  let currentQIdx = 0;
+  let stageScores = [0, 0, 0, 0];
+  let answered = false;
+  let selectedWordIndices = [];
+
+  function getTotalQuestionCount() {
+    return stages.reduce((sum, stage) => sum + stage.questions.length, 0);
+  }
+
+  function getCompletedQuestionCount() {
+    let count = 0;
+    for (let i = 0; i < currentStageIdx; i++) {
+      count += stages[i].questions.length;
+    }
+    return count + currentQIdx;
+  }
+
+  function switchTab(tab) {
+    document.getElementById("tab-student").classList.toggle("active", tab === "student");
+    document.getElementById("tab-teacher").classList.toggle("active", tab === "teacher");
+    document.getElementById("student-view").classList.toggle("hidden", tab !== "student");
+    document.getElementById("teacher-view").classList.toggle("hidden", tab !== "teacher");
+    if (tab === "teacher") renderLocalRecords();
+  }
+
+  function startGame() {
+    const cls = document.getElementById("input-class").value;
+    const num = document.getElementById("input-number").value.trim();
+    if (!num || isNaN(num) || Number(num) < 1 || Number(num) > 40) {
+      alert("請輸入有效的班號（1 至 40）！");
+      return;
+    }
+    studentClass = cls;
+    studentNumber = String(num).padStart(2, "0");
+    currentStageIdx = 0;
+    currentQIdx = 0;
+    stageScores = [0, 0, 0, 0];
+
+    document.getElementById("student-badge").textContent = `${studentClass} 班 ${studentNumber} 號`;
+    document.getElementById("screen-login").classList.add("hidden");
+    document.getElementById("screen-result").classList.add("hidden");
+    document.getElementById("screen-quiz").classList.remove("hidden");
+    renderQuestion();
+  }
+
+  function renderQuestion() {
+    answered = false;
+    const stage = stages[currentStageIdx];
+    const q = stage.questions[currentQIdx];
+
+    document.getElementById("stage-title").textContent = stage.title;
+    document.getElementById("question-counter").textContent = `第 ${currentQIdx + 1} / ${stage.questions.length} 題`;
+    document.getElementById("question-text").innerHTML = q.prompt;
+
+    const totalQ = getTotalQuestionCount();
+    const completedQ = getCompletedQuestionCount();
+    document.getElementById("progress-fill").style.width = `${(completedQ / totalQ) * 100}%`;
+
+    document.getElementById("feedback-area").classList.add("hidden");
+
+    if (stage.type === "choice") {
+      document.getElementById("options-area").classList.remove("hidden");
+      document.getElementById("reorder-area").classList.add("hidden");
+      const optionsArea = document.getElementById("options-area");
+      optionsArea.innerHTML = "";
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.textContent = `${String.fromCharCode(65 + idx)}. ${opt}`;
+        btn.onclick = () => handleChoiceAnswer(idx, btn);
+        optionsArea.appendChild(btn);
+      });
+    } else {
+      document.getElementById("options-area").classList.add("hidden");
+      document.getElementById("reorder-area").classList.remove("hidden");
+      selectedWordIndices = [];
+      document.getElementById("btn-submit-reorder").disabled = false;
+      renderReorderUI();
+    }
+  }
+
+  function handleChoiceAnswer(selectedIdx, clickedBtn) {
+    if (answered) return;
+    answered = true;
+    const q = stages[currentStageIdx].questions[currentQIdx];
+    const buttons = document.querySelectorAll(".option-btn");
+    buttons.forEach(b => b.disabled = true);
+
+    const isCorrect = selectedIdx === q.answer;
+    if (isCorrect) {
+      clickedBtn.classList.add("correct");
+      stageScores[currentStageIdx] += 25;
+      showFeedback(true, "🎉 答對了！+25 分。" + q.explain);
+    } else {
+      clickedBtn.classList.add("wrong");
+      buttons[q.answer].classList.add("correct");
+      showFeedback(false, "❌ 答錯了。" + q.explain);
+    }
+  }
+
+  // 第三關：重組句子介面
+  function renderReorderUI() {
+    const q = stages[currentStageIdx].questions[currentQIdx];
+    const tray = document.getElementById("answer-tray");
+    const pool = document.getElementById("word-pool");
+    tray.innerHTML = "";
+    pool.innerHTML = "";
+
+    selectedWordIndices.forEach((wordIdx, pos) => {
+      const chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "word-chip in-tray";
+      chip.textContent = q.words[wordIdx];
+      chip.onclick = () => {
+        if (answered) return;
+        selectedWordIndices.splice(pos, 1);
+        renderReorderUI();
+      };
+      tray.appendChild(chip);
+    });
+
+    q.words.forEach((word, idx) => {
+      const chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "word-chip" + (selectedWordIndices.includes(idx) ? " used" : "");
+      chip.textContent = word;
+      chip.onclick = () => {
+        if (answered || selectedWordIndices.includes(idx)) return;
+        selectedWordIndices.push(idx);
+        renderReorderUI();
+      };
+      pool.appendChild(chip);
+    });
+  }
+
+  function resetReorder() {
+    if (answered) return;
+    selectedWordIndices = [];
+    renderReorderUI();
+  }
+
+  function normalizeSentence(text) {
+    return String(text).replace(/\s+/g, "").trim();
+  }
+
+  function submitReorder() {
+    if (answered) return;
+    const q = stages[currentStageIdx].questions[currentQIdx];
+    if (selectedWordIndices.length < q.words.length) {
+      alert("請先點擊所有詞語卡完成句子！");
+      return;
+    }
+    answered = true;
+    document.getElementById("btn-submit-reorder").disabled = true;
+    const userSentence = selectedWordIndices.map(i => q.words[i]).join("");
+    const isCorrect = normalizeSentence(userSentence) === normalizeSentence(q.correctSentence);
+
+    if (isCorrect) {
+      stageScores[currentStageIdx] += 25;
+      showFeedback(true, "🎉 排列完全正確！+25 分。");
+    } else {
+      showFeedback(false, `❌ 順序不對喔！你的句子是：「${userSentence}」。${q.explain}`);
+    }
+  }
+
+  function showFeedback(isOk, text) {
+    const fbArea = document.getElementById("feedback-area");
+    const fbMsg = document.getElementById("feedback-msg");
+    fbArea.classList.remove("hidden");
+    fbMsg.className = "feedback-box " + (isOk ? "ok" : "err");
+    fbMsg.textContent = text;
+
+    const isLastQuestion =
+      currentStageIdx === stages.length - 1 &&
+      currentQIdx === stages[currentStageIdx].questions.length - 1;
+    document.getElementById("btn-next").textContent = isLastQuestion ? "🏆 查看總成績" : "下一題 ➡️";
+  }
+
+  function nextQuestion() {
+    const stage = stages[currentStageIdx];
+    if (currentQIdx < stage.questions.length - 1) {
+      currentQIdx++;
+      renderQuestion();
+    } else if (currentStageIdx < stages.length - 1) {
+      currentStageIdx++;
+      currentQIdx = 0;
+      renderQuestion();
+    } else {
+      finishGame();
+    }
+  }
+
+  function finishGame() {
+    document.getElementById("progress-fill").style.width = "100%";
+    document.getElementById("screen-quiz").classList.add("hidden");
+    document.getElementById("screen-result").classList.remove("hidden");
+
+    const total = stageScores.reduce((a, b) => a + b, 0);
+    document.getElementById("result-student-info").textContent = `學生：${studentClass} 班 ${studentNumber} 號`;
+    document.getElementById("res-p1").textContent = `${stageScores[0]} / 100`;
+    document.getElementById("res-p2").textContent = `${stageScores[1]} / 100`;
+    document.getElementById("res-p3").textContent = `${stageScores[2]} / 100`;
+    document.getElementById("res-p4").textContent = `${stageScores[3]} / 100`;
+    document.getElementById("res-total").textContent = total;
+
+    const record = {
+      timestamp: new Date().toLocaleString("zh-HK"),
+      studentClass,
+      studentNumber,
+      part1: stageScores[0],
+      part2: stageScores[1],
+      part3: stageScores[2],
+      part4: stageScores[3],
+      total
+    };
+
+    // 1. 儲存到本機備份
+    const localData = JSON.parse(localStorage.getItem("ncs_clause_records") || "[]");
+    localData.push(record);
+    localStorage.setItem("ncs_clause_records", JSON.stringify(localData));
+
+    // 2. 傳送到 Google Sheet
+    sendScoreToGoogleSheet(record);
+  }
+
+  function sendScoreToGoogleSheet(record) {
+    const statusBox = document.getElementById("sync-status-box");
+
+    if (!GOOGLE_SHEET_URL || GOOGLE_SHEET_URL.includes("貼上你的")) {
+      statusBox.className = "sync-status sync-warn";
+      statusBox.textContent = "ℹ️ 尚未設定 Google Sheet 網址，成績已儲存於本機紀錄。";
+      return;
+    }
+
+    statusBox.className = "sync-status sync-sending";
+    statusBox.textContent = "⏳ 正在把成績傳送至老師的 Google Sheet...";
+
+    fetch(GOOGLE_SHEET_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(record)
+    })
+    .then(() => {
+      statusBox.className = "sync-status sync-ok";
+      statusBox.textContent = "✅ 成績已送出至 Google Sheet（由於瀏覽器安全限制，無法確認雲端是否寫入成功，請老師稍後於試算表核對）。";
+    })
+    .catch((err) => {
+      console.error(err);
+      statusBox.className = "sync-status sync-warn";
+      statusBox.textContent = "⚠️ 網路連線異常，成績已安全備份於本機紀錄。";
+    });
+  }
+
+  function restartGame() {
+    document.getElementById("input-number").value = "";
+    document.getElementById("screen-result").classList.add("hidden");
+    document.getElementById("screen-login").classList.remove("hidden");
+  }
+
+  // 本機成績管理
+  function renderLocalRecords() {
+    const tbody = document.getElementById("records-tbody");
+    const localData = JSON.parse(localStorage.getItem("ncs_clause_records") || "[]");
+    if (localData.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="8" style="color:#64748b;">暫無作答紀錄</td></tr>`;
+      return;
+    }
+    tbody.innerHTML = localData.map(r => `
+      <tr>
+        <td>${r.timestamp}</td>
+        <td><strong>${r.studentClass}</strong></td>
+        <td>${r.studentNumber}</td>
+        <td>${r.part1}</td>
+        <td>${r.part2}</td>
+        <td>${r.part3}</td>
+        <td>${r.part4}</td>
+        <td><strong style="color:#2563eb;">${r.total}</strong></td>
+      </tr>
+    `).join("");
+  }
+
+  function exportCSV() {
+    const localData = JSON.parse(localStorage.getItem("ncs_clause_records") || "[]");
+    if (localData.length === 0) {
+      alert("目前沒有紀錄可匯出！");
+      return;
+    }
+    const header = ["完成時間", "班別", "班號", "第一關(關聯詞)", "第二關(句意接龍)", "第三關(重組句子)", "第四關(句型分類)", "總分"];
+    const rows = localData.map(r => [
+      r.timestamp,
+      r.studentClass,
+      r.studentNumber,
+      r.part1,
+      r.part2,
+      r.part3,
+      r.part4,
+      r.total
+    ]);
+    const csvLines = [header, ...rows].map(cols =>
+      cols.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(",")
+    );
+    const csvContent = "\uFEFF" + csvLines.join("\r\n");
+    const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `六年級複句遊戲成績_${new Date().toISOString().slice(0,10)}.csv`;
+    a.click();
+  }
+
+  function clearLocalRecords() {
+    if (confirm("確定要清除這部裝置上的所有本機紀錄嗎？")) {
+      localStorage.removeItem("ncs_clause_records");
+      renderLocalRecords();
+    }
+  }
+</script>
+
+</body>
+</html>
